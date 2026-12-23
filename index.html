@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Baloosh-Gruppe — Offizielle YouTube-Kanäle</title>
+  <meta name="description" content="Alle offiziellen YouTube-Kanäle der Baloosh-Gruppe an einem Ort: Baloosh Pictures, Strait & State und Capital Unfolded HQ." />
+  <meta property="og:title" content="Baloosh-Gruppe — Offizielle Kanäle" />
+  <meta property="og:description" content="Entdecke alle drei offiziellen YouTube-Kanäle der Baloosh-Gruppe: Action-Kurzfilme, Dokumentationen und Wirtschaft." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #07090f;
+      --bg-card: rgba(18, 22, 34, 0.78);
+      --bg-card-hover: rgba(26, 32, 50, 0.92);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(212, 175, 55, 0.45);
+      --gold: #e0b85c;
+      --gold-soft: rgba(224, 184, 92, 0.14);
+      --text: #f5f7fb;
+      --muted: #9aa3b8;
+      --yt: #ff2b2b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(224, 184, 92, 0.16), transparent 65%),
+        radial-gradient(ellipse 60% 40% at 85% 100%, rgba(56, 97, 251, 0.10), transparent 60%);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 18px 32px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 540px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    header {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .monogram {
+      width: 76px;
+      height: 76px;
+      border-radius: 22px;
+      background: linear-gradient(145deg, #1b2133, #0d1019);
+      border: 1px solid rgba(224, 184, 92, 0.4);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5), 0 0 28px rgba(224, 184, 92, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: var(--gold);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      border: 1px solid rgba(224, 184, 92, 0.25);
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: clamp(28px, 6vw, 36px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      background: linear-gradient(180deg, #ffffff 20%, #cfd6e6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--muted);
+      max-width: 420px;
+    }
+
+    .channels {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 20px;
+      border-radius: 18px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      background: var(--bg-card-hover);
+      border-color: var(--border-hover);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.42), 0 0 0 1px rgba(224, 184, 92, 0.12);
+    }
+
+    .card:active {
+      transform: translateY(0);
+    }
+
+    .icon-box {
+      flex-shrink: 0;
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      background: rgba(255, 43, 43, 0.12);
+      border: 1px solid rgba(255, 43, 43, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ff4444;
+    }
+
+    .icon-box svg {
+      width: 24px;
+      height: 24px;
+      fill: currentColor;
+    }
+
+    .card-body {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .card-title {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--gold);
+      letter-spacing: 0.02em;
+    }
+
+    .card-desc {
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    .card-handle {
+      font-size: 12px;
+      color: rgba(154, 163, 184, 0.72);
+      margin-top: 2px;
+    }
+
+    .arrow {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      transition: color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+    }
+
+    .card:hover .arrow {
+      color: var(--gold);
+      background: var(--gold-soft);
+      transform: translateX(2px);
+    }
+
+    footer {
+      text-align: center;
+      padding-top: 8px;
+      font-size: 12.5px;
+      color: rgba(154, 163, 184, 0.65);
+    }
+
+    @media (max-width: 440px) {
+      .card {
+        padding: 15px 14px;
+        gap: 12px;
+      }
+      .icon-box {
+        width: 44px;
+        height: 44px;
+      }
+      .arrow {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <div class="monogram" aria-hidden="true">BG</div>
+      <span class="eyebrow">Offizielles Netzwerk</span>
+      <h1>Baloosh-Gruppe</h1>
+      <p class="subtitle">
+        Alle offiziellen YouTube-Kanäle der Baloosh-Gruppe auf einen Blick — Action-Kurzfilme, Dokumentationen und Wirtschaft.
+      </p>
+    </header>
+
+    <section class="channels" aria-label="Offizielle YouTube-Kanäle">
+      <a class="card" href="https://www.youtube.com/@BalooshPictures" target="_blank" rel="noopener noreferrer">
+        <div class="icon-box" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+        </div>
+        <div class="card-body">
+          <div class="card-top">
+            <span class="card-title">Baloosh Pictures</span>
+            <span class="badge">Action &amp; Kurzfilme</span>
+          </div>
+          <p class="card-desc">Realistische taktische Action-Kurzfilme, packende Missionen und Kino-Atmosphäre.</p>
+          <span class="card-handle">youtube.com/@BalooshPictures</span>
+        </div>
+        <div class="arrow" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </div>
+      </a>
+
+      <a class="card" href="https://www.youtube.com/@StraitAndStateDoc" target="_blank" rel="noopener noreferrer">
+        <div class="icon-box" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+        </div>
+        <div class="card-body">
+          <div class="card-top">
+            <span class="card-title">Strait &amp; State</span>
+            <span class="badge">Dokumentationen</span>
+          </div>
+          <p class="card-desc">Tiefgehende Dokumentationen, Analysen und Hintergründe zu Geschichte &amp; Strategie.</p>
+          <span class="card-handle">youtube.com/@StraitAndStateDoc</span>
+        </div>
+        <div class="arrow" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </div>
+      </a>
+
+      <a class="card" href="https://www.youtube.com/@CapitalUnfoldedHQ-j3i" target="_blank" rel="noopener noreferrer">
+        <div class="icon-box" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+        </div>
+        <div class="card-body">
+          <div class="card-top">
+            <span class="card-title">Capital Unfolded HQ</span>
+            <span class="badge">Wirtschaft &amp; Finanzen</span>
+          </div>
+          <p class="card-desc">Wirtschaft, Märkte, Finanzen und die Geschichten hinter globalem Kapital.</p>
+          <span class="card-handle">youtube.com/@CapitalUnfoldedHQ-j3i</span>
+        </div>
+        <div class="arrow" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </div>
+      </a>
+    </section>
+
+    <footer>
+      &copy; 2026 Baloosh-Gruppe &middot; Alle offiziellen Kanäle an einem Ort
+    </footer>
+  </main>
+</body>
+</html>
