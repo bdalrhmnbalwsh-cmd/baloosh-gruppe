@@ -316,6 +316,13 @@
         display: none;
       }
     }
+
+    .card-btn {
+      width: 100%;
+      text-align: left;
+      font: inherit;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
@@ -544,27 +551,27 @@
     </div>
 
     <div class="section-block">
-      <div class="section-label">Krypto &amp; Token</div>
-      <section class="cards" aria-label="Krypto und Token">
-        <a class="card" href="https://pump.fun/coin/5RqmS26Tox77aHRz3UJvxHhMg4hW9i4Gjbduopxtpump" target="_blank" rel="noopener noreferrer">
+      <div class="section-label">Unterstützung</div>
+      <section class="cards" aria-label="Unterstützung">
+        <button type="button" class="card card-btn" id="copySolBtn" data-address="6ay4aTVzaBsUXuNHpqz9i7mN6RLPo2bRKAsdXm1kYfE" aria-label="Solana-Wallet-Adresse kopieren">
           <div class="icon-box icon-coin" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.5c0-1.38-1.12-2.5-2.5-2.5s-2.5 1.12-2.5 2.5c0 1.38 1.12 2 2.5 2.5s2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5-2.5-1.12-2.5-2.5"/><path d="M12 5v2m0 10v2"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
           </div>
           <div class="card-body">
             <div class="card-top">
-              <span class="card-title">Baloosh Gruppe ($BLG)</span>
-              <span class="badge">Pump.fun</span>
+              <span class="card-title">Solana (SOL) unterstützen</span>
+              <span class="badge" id="copySolBadge">Adresse kopieren</span>
             </div>
-            <p class="card-desc">Offizieller Baloosh-Gruppe Token ($BLG) auf Pump.fun – Kurs, Chart &amp; Details.</p>
-            <span class="card-handle">pump.fun/coin/5RqmS2…pump</span>
+            <p class="card-desc">Freiwillige Unterstützung per Solana-Wallet – zum Kopieren einfach antippen.</p>
+            <span class="card-handle" style="word-break: break-all;">6ay4aTVzaBsUXuNHpqz9i7mN6RLPo2bRKAsdXm1kYfE</span>
           </div>
           <div class="arrow" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
           </div>
-        </a>
+        </button>
       </section>
 
-      <div class="section-label">Kontakt</div>
+<div class="section-label">Kontakt</div>
       <section class="channels" aria-label="Kontaktmöglichkeiten">
         <a class="card" href="mailto:bdalrhmnbalwsh@gmail.com">
           <div class="icon-box icon-mail" aria-hidden="true">
@@ -623,5 +630,36 @@
       &copy; 2026 Baloosh-Gruppe &middot; Alle offiziellen Kanäle an einem Ort
     </footer>
   </main>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('copySolBtn');
+      var badge = document.getElementById('copySolBadge');
+      if (!btn || !badge) return;
+      var addr = btn.getAttribute('data-address');
+      btn.addEventListener('click', function () {
+        function done() {
+          badge.textContent = 'Kopiert!';
+          setTimeout(function () { badge.textContent = 'Adresse kopieren'; }, 2200);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(addr).then(done).catch(fallback);
+        } else {
+          fallback();
+        }
+        function fallback() {
+          var ta = document.createElement('textarea');
+          ta.value = addr;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta);
+          done();
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
